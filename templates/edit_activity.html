@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Edit Activity</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',
+filename='css/dashboard.css') }}">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="main">
+
+<h1>Edit Activity</h1>
+
+<div class="form-card">
+
+<form method="POST">
+
+<input
+type="text"
+name="title"
+value="{{activity[2]}}">
+
+<input
+type="number"
+name="duration"
+value="{{activity[4]}}">
+
+<select name="category">
+
+<option>
+{{activity[3]}}
+</option>
+
+<option>
+Learning
+</option>
+
+<option>
+Entertainment
+</option>
+
+<option>
+Social Media
+</option>
+
+<option>
+News & Reading
+</option>
+
+</select>
+
+<button>
+Update
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

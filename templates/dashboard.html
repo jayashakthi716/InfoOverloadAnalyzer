@@ -1,0 +1,323 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<div class="welcome-box">
+
+<h2>
+Welcome Back,
+{{session["username"]}}
+</h2>
+
+<p>
+
+You have tracked
+{{total_time}}
+minutes of digital activity.
+
+</p>
+
+</div>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>InfoOverload</h2>
+
+        <a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+
+        <a href="/add"><i class="fas fa-plus-circle"></i> Add Activity</a>
+
+        <a href="/activities"><i class="fas fa-list"></i> Activities</a>
+
+        <a href="/analytics"><i class="fas fa-chart-pie"></i> Analytics</a>
+
+        <a href="/goals"><i class="fas fa-bullseye"></i> Goals</a>
+
+        <a href="/suggestions"><i class="fas fa-lightbulb"></i> Suggestions</a>
+
+        <a href="/profile"><i class="fas fa-user"></i> Profile</a>
+
+        <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <div>
+
+                <h1>
+                    Good Morning,
+                    {{ session["username"] }}
+                </h1>
+
+                <p>
+                    Track your digital consumption and learn smarter.
+                </p>
+
+            </div>
+
+            <a href="/add" class="btn">
+                Add Activity
+            </a>
+
+        </div>
+
+        <!-- Summary Cards -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h4>Total Time</h4>
+                <h2>{{ total_time }} min</h2>
+            </div>
+
+            <div class="card green">
+                <h4>Learning</h4>
+                <h2>{{ learning }} min</h2>
+            </div>
+
+            <div class="card red">
+                <h4>Entertainment</h4>
+                <h2>{{ entertainment }} min</h2>
+            </div>
+
+            <div class="card purple">
+                <h4>Social Media</h4>
+                <h2>{{ social }} min</h2>
+            </div>
+
+            <div class="card yellow">
+                <h4>News</h4>
+                <h2>{{ news }} min</h2>
+            </div>
+
+        </div>
+
+        <!-- Dashboard Widgets -->
+
+        <div class="chart-section">
+
+            <!-- Productivity Score -->
+
+            <div class="chart-card">
+
+                <h3>Productivity Score</h3>
+
+                <div class="score">
+                    {{ score }} / 100
+                </div>
+
+            </div>
+
+            <!-- Pie Chart -->
+
+            <div class="chart-card">
+
+                <h3>Time Distribution</h3>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+            <!-- Recent Activities -->
+
+            <div class="chart-card">
+
+                <h3>Recent Activities</h3>
+
+                <table>
+
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Duration</th>
+                    </tr>
+
+                    {% for row in recent %}
+
+                    <tr>
+
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }} min</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+            <!-- Goal Progress -->
+
+            <div class="chart-card">
+
+                <h3>Learning Goal Progress</h3>
+
+                <p>
+                    {{ learning }} / {{ goal }} minutes
+                </p>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ progress }}%;">
+                    </div>
+
+                </div>
+
+                <h4>{{ progress }}%</h4>
+
+            </div>
+
+            <!-- Insights -->
+
+            <div class="chart-card">
+
+                <h3>Insights</h3>
+
+                <ul>
+
+                    <li>
+                        Learning Time:
+                        {{ learning }} min
+                    </li>
+
+                    <li>
+                        Entertainment:
+                        {{ entertainment }} min
+                    </li>
+
+                    <li>
+                        Social Media:
+                        {{ social }} min
+                    </li>
+
+                    <li>
+                        News:
+                        {{ news }} min
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Badges -->
+
+            <div class="chart-card">
+
+                <h3>Your Badges</h3>
+
+                {% for badge in badges %}
+
+                <span class="badge">
+                    {{ badge }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Learning Streak -->
+
+            <div class="chart-card">
+
+                <h3>Learning Streak</h3>
+
+                <div class="score">
+                    {{ streak }} Days
+                </div>
+
+            </div>
+
+            <!-- Features -->
+
+            <div class="chart-card">
+
+                <h3>Project Features</h3>
+
+                <ul>
+
+                    <li>Activity Tracking</li>
+                    <li>Goal Management</li>
+                    <li>Analytics Dashboard</li>
+                    <li>Productivity Score</li>
+                    <li>AI Suggestions</li>
+                    <li>Achievement Badges</li>
+                    <li>CSV Export</li>
+                    <li>Monthly Analytics</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Chart.js -->
+
+<script>
+
+const ctx = document.getElementById("pieChart");
+
+new Chart(ctx, {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: [
+            "Learning",
+            "Entertainment",
+            "Social Media",
+            "News"
+        ],
+
+        datasets: [{
+
+            data: [
+                {{ learning }},
+                {{ entertainment }},
+                {{ social }},
+                {{ news }}
+            ]
+
+        }]
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```

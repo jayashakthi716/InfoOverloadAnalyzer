@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Goals</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h2>InfoOverload</h2>
+<a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+
+<a href="/add"><i class="fas fa-plus-circle"></i> Add Activity</a>
+
+<a href="/activities"><i class="fas fa-list"></i> Activities</a>
+
+<a href="/analytics"><i class="fas fa-chart-pie"></i> Analytics</a>
+
+<a href="/goals"><i class="fas fa-bullseye"></i> Goals</a>
+
+<a href="/suggestions"><i class="fas fa-lightbulb"></i> Suggestions</a>
+
+<a href="/profile"><i class="fas fa-user"></i> Profile</a>
+
+<a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</div>
+
+<div class="main">
+
+<h1>Learning Goal</h1>
+
+<div class="form-card">
+
+<form method="POST" action="/save_goal">
+
+<label>Target Learning Time (minutes)</label>
+
+<input
+type="number"
+name="target"
+required>
+
+<button>
+Save Goal
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

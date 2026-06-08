@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Profile</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h2>InfoOverload</h2>
+
+<a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+
+<a href="/add"><i class="fas fa-plus-circle"></i> Add Activity</a>
+
+<a href="/activities"><i class="fas fa-list"></i> Activities</a>
+
+<a href="/analytics"><i class="fas fa-chart-pie"></i> Analytics</a>
+
+<a href="/goals"><i class="fas fa-bullseye"></i> Goals</a>
+
+<a href="/suggestions"><i class="fas fa-lightbulb"></i> Suggestions</a>
+
+<a href="/profile"><i class="fas fa-user"></i> Profile</a>
+
+<a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+
+</div>
+
+<div class="main">
+
+    <h1>My Profile</h1>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+
+            {{ session["username"][0]|upper }}
+
+        </div>
+
+        <h2>
+            {{ session["username"] }}
+        </h2>
+
+        <p>
+            Digital Learning Enthusiast
+        </p>
+
+    </div>
+
+    <div class="profile-stats">
+
+        <div class="stat-card">
+            <h3>{{ total_time }}</h3>
+            <p>Total Minutes</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ activity_count }}</h3>
+            <p>Activities Logged</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ score }}</h3>
+            <p>Productivity Score</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ streak }}</h3>
+            <p>Learning Streak</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

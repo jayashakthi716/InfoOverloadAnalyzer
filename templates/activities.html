@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activities</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>InfoOverload</h2>
+
+        <a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+
+<a href="/add"><i class="fas fa-plus-circle"></i> Add Activity</a>
+
+<a href="/activities"><i class="fas fa-list"></i> Activities</a>
+
+<a href="/analytics"><i class="fas fa-chart-pie"></i> Analytics</a>
+
+<a href="/goals"><i class="fas fa-bullseye"></i> Goals</a>
+
+<a href="/suggestions"><i class="fas fa-lightbulb"></i> Suggestions</a>
+
+<a href="/profile"><i class="fas fa-user"></i> Profile</a>
+
+<a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <h1>Activities</h1>
+
+        <div class="table-card">
+
+            <!-- Search + Export Row -->
+            <div class="top-bar">
+
+                <form method="GET" class="search-form">
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="Search Activity">
+
+                    <button type="submit">
+                        Search
+                    </button>
+
+                </form>
+
+                <a class="btn" href="/export">
+                    Download CSV
+                </a>
+
+            </div>
+
+            <!-- Activities Table -->
+            <table>
+
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Duration</th>
+                    <th>Date</th>
+                    <th>Platform</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for row in activities %}
+
+                <tr>
+
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                    <td>{{ row[4] }} min</td>
+                    <td>{{ row[5] }}</td>
+                    <td>{{ row[6] }}</td>
+
+                    <td>
+
+                        <a class="edit-btn"
+                           href="/edit/{{ row[0] }}">
+                           Edit
+                        </a>
+
+                        <a class="delete-btn"
+                           href="/delete/{{ row[0] }}">
+                           Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

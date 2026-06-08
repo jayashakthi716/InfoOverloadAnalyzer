@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="auth-card">
+
+<h2>InfoOverload Analyzer</h2>
+
+<form method="POST">
+
+<input
+type="email"
+name="email"
+placeholder="Email"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+required>
+
+<button>
+Login
+</button>
+
+</form>
+
+<p>
+<a href="/register">
+Create Account
+</a>
+</p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Activity</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>InfoOverload</h2>
+
+<a href="/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+
+<a href="/add"><i class="fas fa-plus-circle"></i> Add Activity</a>
+
+<a href="/activities"><i class="fas fa-list"></i> Activities</a>
+
+<a href="/analytics"><i class="fas fa-chart-pie"></i> Analytics</a>
+
+<a href="/goals"><i class="fas fa-bullseye"></i> Goals</a>
+
+<a href="/suggestions"><i class="fas fa-lightbulb"></i> Suggestions</a>
+
+<a href="/profile"><i class="fas fa-user"></i> Profile</a>
+
+<a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+
+    </div>
+
+    <!-- Main -->
+
+    <div class="main">
+
+        <h1>Add New Activity</h1>
+
+        <div class="form-card">
+
+            <form method="POST">
+
+                <label>Activity Title</label>
+
+                <input
+                type="text"
+                name="title"
+                placeholder="React Tutorial"
+                required>
+
+                <label>Category</label>
+
+                <select name="category">
+
+                    <option>Learning</option>
+
+                    <option>Entertainment</option>
+
+                    <option>Social Media</option>
+
+                    <option>News & Reading</option>
+
+                </select>
+
+                <label>Duration (minutes)</label>
+
+                <input
+                type="number"
+                name="duration"
+                required>
+
+                <label>Date</label>
+
+                <input
+                type="date"
+                name="date"
+                required>
+
+                <label>Platform / Link</label>
+
+                <input
+                type="text"
+                name="platform"
+                placeholder="YouTube, Instagram, LinkedIn">
+
+                <button type="submit">
+                    Save Activity
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
